@@ -918,29 +918,44 @@ body article button{min-height:48px}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
-// Mock product database (placeholder data based on the store's range; images are free Pexels stock photos – replace with the real stock list and photos)
+// Product list for reference only: names, prices and images from kitexlifestyle.com (Nov 2026); descriptions rewritten; stock numbers are placeholders
 var PRODUCTS = [
-{ id: 'KES-B01', title: 'Double Bedsheet Set', description: 'Mock description: a cotton double bedsheet with two pillow covers.', price: 1499, category: 'Bedsheets', image: './assets/5ece37cde16adf6c940d7abcc10aaa17.jpg', stock: 7 },
-{ id: 'KES-B02', title: 'Floral Print Bedsheet', description: 'Mock description: a printed cotton bedsheet in warm, deep colours.', price: 1299, category: 'Bedsheets', image: './assets/b2c6222c33312457ce226e7ffcc8fbb5.jpg', stock: 5 },
-{ id: 'KES-B03', title: 'Solid Colour Bedsheet', description: 'Mock description: a plain cotton bedsheet with matching pillow covers.', price: 1199, category: 'Bedsheets', image: './assets/e64a91b10dede4fe23797491a9bd5e73.jpg', stock: 0 },
-{ id: 'KES-T01', title: 'Bath Towel, Pair', description: 'Mock description: two absorbent cotton bath towels.', price: 749, category: 'Towels', image: './assets/0af3b7a0f9a00ed46517897e0e38577b.jpg', stock: 15 },
-{ id: 'KES-T02', title: 'Striped Cotton Towel', description: 'Mock description: a light striped towel that dries quickly.', price: 349, category: 'Towels', image: './assets/14f59b77e2dca6947df58eb8efe3076a.jpg', stock: 22 },
-{ id: 'KES-T03', title: 'Hand Towels, Set of 4', description: 'Mock description: four small cotton towels for the kitchen and wash basin.', price: 499, category: 'Towels', image: './assets/5ffad7fb18e44c84a869a886c495fb9f.jpg', stock: 3 },
-{ id: 'KES-D01', title: 'White Cotton Dhothi', description: 'Mock description: a classic white cotton dhothi with a simple border.', price: 899, category: 'Dhothi & Lungi', image: './assets/5fa8e2117b9a0a0642d6295ba0e1a0ed.jpg', stock: 0 },
-{ id: 'KES-D02', title: 'Kasavu Border Dhothi', description: 'Mock description: a cream dhothi with a gold border for festive days.', price: 1199, category: 'Dhothi & Lungi', image: './assets/4b61da041baa3b3f16d7fad90d64deff.jpg', stock: 6 },
-{ id: 'KES-L01', title: 'Checked Cotton Lungi', description: 'Mock description: a checked cotton lungi for daily use.', price: 499, category: 'Dhothi & Lungi', image: './assets/c12e75e352d474bf2fcfb71f6c01fee7.jpg', stock: 25 },
-{ id: 'KES-L02', title: 'Printed Lungi', description: 'Mock description: a soft printed lungi in a deep green.', price: 449, category: 'Dhothi & Lungi', image: './assets/e001c56a5a07a2aa6dcb511fb9e89d79.jpg', stock: 12 },
-{ id: 'KES-I01', title: 'Men\'s Cotton Vests, Pack of 3', description: 'Mock description: three everyday cotton vests.', price: 399, category: 'Innerwear', image: './assets/37d0d37aaf5729a8111f072567f0780c.jpg', stock: 30 },
-{ id: 'KES-I02', title: 'Men\'s Cotton Trunks, Pack of 3', description: 'Mock description: three comfortable cotton trunks.', price: 449, category: 'Innerwear', image: './assets/543c8a6fe845d0dd290a50fc0563ecc0.jpg', stock: 18 },
-{ id: 'KES-I03', title: 'Women\'s Everyday Bra', description: 'Mock description: a soft, seamless bra for all-day comfort.', price: 549, category: 'Innerwear', image: './assets/84a09e4c74bc1f1d2b43d73bafeaf267.jpg', stock: 14 },
-{ id: 'KES-I04', title: 'Women\'s Cotton Bra, Pack of 2', description: 'Mock description: two plain cotton bras in everyday shades.', price: 699, category: 'Innerwear', image: './assets/1dfb878a6b76a1e7bb2bf678ab1e4606.jpg', stock: 10 },
-{ id: 'KES-Y01', title: 'Baby Romper Set', description: 'Mock description: a soft cotton romper set for babies.', price: 649, category: 'Baby Wear', image: './assets/5ced7b025b9e5507af6729d2695702c1.jpg', stock: 18 },
-{ id: 'KES-Y02', title: 'Newborn Gift Box', description: 'Mock description: a boxed set of baby clothes, ready to gift.', price: 1499, category: 'Baby Wear', image: './assets/721029aa30f54d8f75fdf336fdc6af59.jpg', stock: 4 },
-{ id: 'KES-Y03', title: 'Baby Essentials Set', description: 'Mock description: onesies, caps and socks in plain cotton.', price: 799, category: 'Baby Wear', image: './assets/8cdd6cb7534aa3e926f06afeb8f43610.jpg', stock: 9 },
-{ id: 'KES-Y04', title: 'Printed Baby Set', description: 'Mock description: a light printed top and bottom set.', price: 699, category: 'Baby Wear', image: './assets/4d6f5dddd68c2a2bd42b36612721464e.jpg', stock: 11 },
-{ id: 'KES-G01', title: 'School Backpack', description: 'Mock description: a roomy school bag with padded straps.', price: 1299, category: 'Bags', image: './assets/57adfe15669f6b68ace5707f33fdb2f9.jpg', stock: 8 },
-{ id: 'KES-G02', title: 'Travel Trolley Bag', description: 'Mock description: a hard-shell trolley bag with wheels.', price: 3499, category: 'Bags', image: './assets/e84be26dc0569ae8249e6513ac401538.jpg', stock: 4 },
-{ id: 'KES-G03', title: 'Everyday Backpack', description: 'Mock description: a light backpack for college and daily use.', price: 1499, category: 'Bags', image: './assets/ff69c572dee69a09c527c3ad12b66e92.jpg', stock: 9 }
+{ id: 'KES-D01', title: 'Kavi Dhoti, White', description: 'A single dhoti in pure cotton with a medium kavi border. Light to wear, and a good pick for temple visits.', price: 425, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/684/kitex_1794809705.jpg', stock: 12 },
+{ id: 'KES-D02', title: 'Kavi Dhoti, Black', description: 'A pure cotton single dhoti in black with a medium kavi border, made for temple and pilgrimage wear.', price: 425, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/683/kitex_1794807577.jpg', stock: 9 },
+{ id: 'KES-D03', title: 'Smart Line Dhoti, Maroon Border', description: 'A white cotton single dhoti with a wide maroon stripe border. Simple enough for daily wear, neat enough for functions.', price: 425, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/676/kitex_1794561595.jpg', stock: 7 },
+{ id: 'KES-L01', title: 'Royal Crown Lungi, Brown', description: 'An unstitched printed lungi in 100% cotton. Soft and easy to wear around the house.', price: 435, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/646/kitex_1793268689.jpg', stock: 15 },
+{ id: 'KES-L02', title: 'Royal Crown Lungi, Blue', description: 'The Royal Crown print in blue. Unstitched, 100% cotton, made for everyday comfort.', price: 435, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/642/kitex_1793262246.jpg', stock: 11 },
+{ id: 'KES-L03', title: 'Daily Comfort Lungi, Dark Green', description: 'A lighter-priced printed cotton lungi for daily use. Unstitched, in dark green.', price: 360, category: 'Dhothi & Lungi', image: 'https://kitexlifestyle.com/uploads/product/638/kitex_1793183759.jpg', stock: 20 },
+{ id: 'KES-B01', title: 'Soft Dreams Super King Bedsheet, Peach Floral', description: 'A super king bedsheet with two pillow covers. 100% cotton at 320 thread count, off-white with a peach floral print.', price: 1950, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/674/kitex_1794476111.png', stock: 4 },
+{ id: 'KES-B02', title: 'Relax King Bedsheet, Pista Green', description: 'A king size bedsheet with two pillow covers in 160 TC cotton. Pista green with a brown floral print.', price: 1125, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/672/kitex_1794460908.png', stock: 6 },
+{ id: 'KES-B03', title: 'Relax Double Bedsheet, Peach', description: 'A double cot bedsheet with two pillow covers. 160 TC cotton in peach with a dark brown floral print.', price: 990, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/671/kitex_1794459731.png', stock: 8 },
+{ id: 'KES-B04', title: 'Solo Single Bedsheet, Sky Blue', description: 'A single bedsheet with one pillow cover. 100% cotton in sky blue with a geometric floral design.', price: 699, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/667/kitex_1793962632.jpg', stock: 10 },
+{ id: 'KES-B05', title: 'Solo Single Bedsheet, Dark Peach', description: 'A cotton single bedsheet with one pillow cover, in dark peach with a black floral design.', price: 699, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/663/kitex_1793959521.jpg', stock: 0 },
+{ id: 'KES-B06', title: 'Solo Single Bedsheet, Violet', description: 'A cotton single bedsheet with one pillow cover, in a violet floral print.', price: 699, category: 'Bedsheets', image: 'https://kitexlifestyle.com/uploads/product/664/kitex_1793960412.jpg', stock: 5 },
+{ id: 'KES-T01', title: 'Bamboo Fibre Bath Towel', description: 'A large 81 x 160 cm bath towel made from bamboo fibre. Very soft and absorbent. Colours vary.', price: 435, category: 'Towels', image: 'https://kitexlifestyle.com/uploads/product/365/kitex_1786085881.jpg', stock: 9 },
+{ id: 'KES-T02', title: 'Flamingo Bath Towel, White, Pack of 3', description: 'Three white cotton bath towels that dry quickly and soak up water well. For men and women.', price: 330, category: 'Towels', image: 'https://kitexlifestyle.com/uploads/product/283/kitex_1774953250.png', stock: 14 },
+{ id: 'KES-T03', title: 'Flamingo Bath Towel, Colour', description: 'A 60 x 120 cm cotton bath towel in colour. Quick drying and absorbent, for everyday use.', price: 220, category: 'Towels', image: 'https://kitexlifestyle.com/uploads/product/267/kitex_1776148655.png', stock: 25 },
+{ id: 'KES-T04', title: 'Face Towels, Pack of 7 (Set 1)', description: 'Seven small 30 x 30 cm cotton towels in mixed colours. Use them as face towels or handkerchiefs.', price: 289, category: 'Towels', image: 'https://kitexlifestyle.com/uploads/product/504/kitex_1786943069.png', stock: 18 },
+{ id: 'KES-T05', title: 'Face Towels, Pack of 7 (Set 2)', description: 'Another set of seven 30 x 30 cm cotton face towels, in a different mix of colours.', price: 289, category: 'Towels', image: 'https://kitexlifestyle.com/uploads/product/505/kitex_1786943933.png', stock: 3 },
+{ id: 'KES-I01', title: 'Nexo Men\'s Briefs, Pack of 2', description: 'Two cotton briefs for men in mixed colours, with an outer elastic waistband.', price: 295, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/393/kitex_1783155594.png', stock: 22 },
+{ id: 'KES-I02', title: 'Men\'s Cotton Boxers, Pack of 3', description: 'Three cotton boxers in mixed colours with an outer elastic waistband. Comfortable for home and sleep.', price: 780, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/378/kitex_1782991183.jpg', stock: 8 },
+{ id: 'KES-I03', title: 'Classic Round Neck Vests, Pack of 3', description: 'Three white round neck vests for men in 100% cotton. An everyday basic.', price: 525, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/200/kitex_1774934995.png', stock: 16 },
+{ id: 'KES-I04', title: 'Luna Women\'s Camisoles, Pack of 3', description: 'Three soft cotton camisoles with adjustable straps, in assorted colours.', price: 525, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/382/kitex_1783150961.jpg', stock: 10 },
+{ id: 'KES-I05', title: 'Esme Hipster Panties, Pack of 3', description: 'Three cotton hipster panties with full coverage and an inner elastic for a secure fit.', price: 350, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/379/kitex_1783147168.jpg', stock: 14 },
+{ id: 'KES-I06', title: 'Teenz Plus T-Shirt Bra, Peach', description: 'A knitted t-shirt bra in a peach print. Smooth under fitted tops.', price: 310, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/329/kitex_1776165591.jpg', stock: 6 },
+{ id: 'KES-I07', title: 'Dayana T-Shirt Bra, Violet', description: 'A knitted t-shirt bra in violet for all-day wear.', price: 275, category: 'Innerwear', image: 'https://kitexlifestyle.com/uploads/product/323/kitex_1776072624.jpg', stock: 0 },
+{ id: 'KES-Y01', title: 'Baby Gift Box, 6 Pieces (0 to 3 Months)', description: 'A boxed set of six cotton pieces for newborns: towel, jabala set, mittens, booties and a cap. Ready to gift.', price: 1250, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/513/kitex_1788780620.jpg', stock: 5 },
+{ id: 'KES-Y02', title: 'Newborn Jabala, Pack of 5 (Shoulder Open)', description: 'Five sleeveless cotton jabalas for newborn boys and girls, with a shoulder opening for easy dressing.', price: 449, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/503/kitex_1786942207.png', stock: 12 },
+{ id: 'KES-Y03', title: 'Newborn Jabala, Pack of 5 (Front Open)', description: 'Five sleeveless cotton jabalas with a front opening, for newborn boys and girls.', price: 535, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/502/kitex_1786941007.png', stock: 9 },
+{ id: 'KES-Y04', title: 'Ezra Boys\' T-Shirt and Shorts Set', description: 'A printed half sleeve round neck t-shirt with matching shorts for baby boys. 100% cotton.', price: 510, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/218/kitex_1774435365.png', stock: 7 },
+{ id: 'KES-Y05', title: 'Lily Girls\' Full Sleeve Dress Set', description: 'A full sleeve dress with matching bottoms for baby girls, in 100% cotton.', price: 425, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/215/kitex_1774246037.jpg', stock: 6 },
+{ id: 'KES-Y06', title: 'Nova Girls\' Frock and Panty Set', description: 'A cotton frock with a matching panty for baby girls.', price: 435, category: 'Baby Wear', image: 'https://kitexlifestyle.com/uploads/product/189/kitex_1775034051.jpg', stock: 4 },
+{ id: 'KES-G01', title: 'Scoobee Day School Bag, Unicorn (16 L)', description: 'A small 16 litre school backpack for girls with a unicorn design.', price: 585, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/95/kitex_1775545234.jpg', stock: 8 },
+{ id: 'KES-G02', title: 'Scoobee Day School Bag, Spider-Man (25 L)', description: 'A large 25 litre school backpack with a Spider-Man design.', price: 665, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/78/kitex_1775474522.jpg', stock: 6 },
+{ id: 'KES-G03', title: 'Scoobee Day School Bag, Frozen (26 L)', description: 'A large 26 litre school backpack for girls with a Frozen design.', price: 740, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/116/kitex_1775463723.jpg', stock: 5 },
+{ id: 'KES-G04', title: 'Pinky Backpack, Lavender', description: 'A multi-pocket daypack for women and girls, in light lavender. Good for travel, shopping and office.', price: 799, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/359/kitex_1782817692.png', stock: 7 },
+{ id: 'KES-G05', title: 'Pinky Backpack, Black', description: 'The same multi-pocket Pinky daypack in black.', price: 799, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/357/kitex_1782817759.png', stock: 9 },
+{ id: 'KES-G06', title: 'Irumudi Bag, Black', description: 'A traditional Ayyappa irumudi bag for the Sabarimala pilgrimage, with an adjustable shoulder strap.', price: 160, category: 'Bags', image: 'https://kitexlifestyle.com/uploads/product/619/kitex_1793784271.jpg', stock: 30 }
 ];
 var CATEGORIES = ['All', 'Bedsheets', 'Towels', 'Dhothi & Lungi', 'Innerwear', 'Baby Wear', 'Bags'];
 // Hero slides (rotate every 10 seconds)
@@ -980,31 +995,46 @@ img3: './assets/2aed7581aca98a5b04e4f46c49ae5b77.jpg', alt3: 'Minimal clothing d
 var HERO_MS = 10000;
 
 // Products shown in the New collection section (mock pick – replace with the real new arrivals)
-var NEW_IN = ['KES-G02', 'KES-Y02', 'KES-B02', 'KES-L02'];
+var NEW_IN = ['KES-B01', 'KES-Y01', 'KES-L01', 'KES-G04'];
 
 // Category tags used by the recommendation engine (mock – adjust to the real range)
 var TAGS = {
-'KES-B01': ['bedding', 'home', 'cotton', 'gift', 'pairs-towel'],
-'KES-B02': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
-'KES-B03': ['bedding', 'home', 'cotton', 'pairs-towel'],
-'KES-T01': ['towel', 'home', 'bath', 'cotton', 'gift'],
-'KES-T02': ['towel', 'home', 'bath', 'cotton', 'everyday'],
-'KES-T03': ['towel', 'home', 'cotton', 'value-pack'],
 'KES-D01': ['dhothi', 'men', 'kerala', 'festive', 'cotton', 'pairs-inner'],
 'KES-D02': ['dhothi', 'men', 'kerala', 'festive', 'cotton', 'pairs-inner'],
-'KES-L01': ['lungi', 'men', 'kerala', 'everyday', 'cotton', 'pairs-inner'],
+'KES-D03': ['dhothi', 'men', 'kerala', 'festive', 'cotton', 'pairs-inner'],
+'KES-L01': ['lungi', 'men', 'kerala', 'everyday', 'printed', 'pairs-inner'],
 'KES-L02': ['lungi', 'men', 'kerala', 'everyday', 'printed', 'pairs-inner'],
+'KES-L03': ['lungi', 'men', 'kerala', 'everyday', 'printed', 'pairs-inner'],
+'KES-B01': ['bedding', 'home', 'cotton', 'gift', 'printed', 'pairs-towel'],
+'KES-B02': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
+'KES-B03': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
+'KES-B04': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
+'KES-B05': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
+'KES-B06': ['bedding', 'home', 'cotton', 'printed', 'pairs-towel'],
+'KES-T01': ['towel', 'home', 'bath', 'gift'],
+'KES-T02': ['towel', 'home', 'bath', 'cotton', 'value-pack'],
+'KES-T03': ['towel', 'home', 'bath', 'cotton', 'everyday'],
+'KES-T04': ['towel', 'home', 'cotton', 'value-pack'],
+'KES-T05': ['towel', 'home', 'cotton', 'value-pack'],
 'KES-I01': ['innerwear', 'men', 'everyday', 'cotton', 'value-pack'],
 'KES-I02': ['innerwear', 'men', 'everyday', 'cotton', 'value-pack'],
-'KES-I03': ['innerwear', 'women', 'everyday'],
+'KES-I03': ['innerwear', 'men', 'everyday', 'cotton', 'value-pack'],
 'KES-I04': ['innerwear', 'women', 'everyday', 'cotton', 'value-pack'],
-'KES-Y01': ['baby', 'cotton', 'gift', 'pairs-towel'],
-'KES-Y02': ['baby', 'cotton', 'gift'],
+'KES-I05': ['innerwear', 'women', 'everyday', 'cotton', 'value-pack'],
+'KES-I06': ['innerwear', 'women', 'everyday', 'printed'],
+'KES-I07': ['innerwear', 'women', 'everyday'],
+'KES-Y01': ['baby', 'cotton', 'gift'],
+'KES-Y02': ['baby', 'cotton', 'everyday', 'value-pack'],
 'KES-Y03': ['baby', 'cotton', 'everyday', 'value-pack'],
 'KES-Y04': ['baby', 'cotton', 'printed', 'everyday'],
+'KES-Y05': ['baby', 'cotton', 'everyday'],
+'KES-Y06': ['baby', 'cotton', 'printed', 'gift'],
 'KES-G01': ['bag', 'school', 'everyday'],
-'KES-G02': ['bag', 'travel', 'gift'],
-'KES-G03': ['bag', 'everyday', 'travel']
+'KES-G02': ['bag', 'school', 'everyday'],
+'KES-G03': ['bag', 'school', 'gift'],
+'KES-G04': ['bag', 'travel', 'everyday'],
+'KES-G05': ['bag', 'travel', 'everyday'],
+'KES-G06': ['bag', 'travel', 'festive']
 };
 var PAIR_RULES = { 'pairs-towel': 'towel', 'pairs-inner': 'innerwear' }; // "goes with" items
 var TAG_LABELS = { cotton: 'Cotton', everyday: 'Everyday', gift: 'Gifting', kerala: 'Kerala classic', festive: 'Festive', printed: 'Printed', 'value-pack': 'Value pack', travel: 'Travel', school: 'School', home: 'For the home' };
