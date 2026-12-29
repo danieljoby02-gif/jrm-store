@@ -191,8 +191,6 @@ footer strong{font-family:var(--serif);font-weight:400;font-size:24px}
 /* Map: a tap anywhere opens Google Maps */
 .mapbox{position:relative}.mapbox .map{pointer-events:none}
 .maplink{position:absolute;inset:0;border-radius:var(--ri);display:flex;align-items:flex-start;justify-content:flex-end;padding:14px}
-.maplink span{background:var(--paper);border:1px solid var(--ink);border-radius:var(--r);padding:9px 16px;font-size:14px;font-weight:500}
-.maplink:hover{text-decoration:none}.maplink:hover span{background:var(--ink);color:var(--paper)}
 .facts a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 
 /* Row of small category pictures */
