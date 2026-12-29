@@ -61,6 +61,9 @@
   // Bag page: names and prices always come from the product list, not from the saved bag
   var bag = $('#bag');
   if (bag) fetch('/static/products.json').then(function (r) { return r.json(); }).then(function (P) {
+    var pin = $('#pin'), hint = $('#pin-msg'), help = hint.textContent;
+    var pinVal = function () { return pin.value.replace(/\s/g, ''); }, pinOk = function () { return /^[1-9]\d{5}$/.test(pinVal()); };
+    var pinMsg = function (bad) { hint.textContent = bad ? 'Please enter a 6-digit pincode, or leave it empty.' : help; hint.classList.toggle('bad', bad); pin.setAttribute('aria-invalid', bad); };
     var draw = function () {
       var b = load().filter(function (i) { return P[i.code]; }), total = 0;
       $('#lines').innerHTML = b.map(function (i, k) { var p = P[i.code]; total += p.price * i.qty;
@@ -69,10 +72,13 @@
       var sz = $$('.size'); b.filter(function (i) { return i.size; }).forEach(function (i, k) { sz[k].textContent = 'Size: ' + i.size; });
       $('#total').textContent = rs(total);
       var text = 'Hello, I would like to order from your website:\n\n' + b.map(function (i, k) { var p = P[i.code]; return (k + 1) + '. ' + p.name + (i.size ? '\n   Size: ' + i.size : '') + '\n   Quantity: ' + i.qty + ', ' + rs(p.price * i.qty) + '\n   Code: ' + i.code; }).join('\n') +
-        '\n\nTotal without delivery: ' + rs(total) + '\n\nMy name:\nDelivery address with PIN code:';
+        '\n\nTotal without delivery: ' + rs(total) + '\n\nMy name:\n' + (pinOk() ? 'Delivery pincode: ' + pinVal() + '\nDelivery address:' : 'Delivery address with pincode:');
       $('#order').href = 'https://wa.me/919188113804?text=' + encodeURIComponent(text); $('#full').hidden = !b.length; $('#empty').hidden = !!b.length;
       $$('[data-k]').forEach(function (x) { x.onclick = function () { var i = b[x.dataset.k], d = +x.dataset.d; i.qty = d ? Math.min(i.qty + d, 10) : 0; save(b.filter(function (y) { return y.qty > 0; })); draw(); }; });
     };
+    pin.oninput = function () { pinMsg(false); draw(); };
+    pin.onchange = function () { pinMsg(!!pinVal() && !pinOk()); };
+    $('#order').onclick = function (ev) { if (pinVal() && !pinOk()) { ev.preventDefault(); pinMsg(true); pin.focus(); } };
     draw();
   }).catch(function () { $('#empty').hidden = false; $('#empty p').textContent = 'Your bag could not load. Please refresh the page.'; });
 })();

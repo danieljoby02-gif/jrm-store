@@ -106,6 +106,9 @@ fieldset{border:0;padding:0;margin:0}
 .rm{border:0;background:none;min-height:44px;padding:0 0 0 14px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 .sum{border-top:1px solid var(--ink);padding-top:20px;display:grid;gap:16px}
 .sum div{display:flex;justify-content:space-between}
+.sum .pin{display:grid;gap:8px;justify-content:stretch}.pin label{font-weight:500}
+.pin input{min-height:48px;width:100%;border:1px solid var(--ink);border-radius:var(--r);background:transparent;padding:0 16px;font-size:16px}
+.pin .bad{color:#A3201D}.pin input[aria-invalid=true]{border-color:#A3201D}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:40px;font-size:15px}
 footer .cols a{display:flex;align-items:center;min-height:40px}
 footer .cols .logo{min-height:44px}
