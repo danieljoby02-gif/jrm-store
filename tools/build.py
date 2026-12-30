@@ -77,12 +77,22 @@ def page(path, title, desc, body, active='', ld=None, img=None, index=True):
     d = path.strip('/'); os.makedirs(d or '.', exist_ok=True); open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(t)
     if index: urls.append(path)
 def price(p): return f'<span class="price">{rs(p["price"])}' + (f'<s>{rs(p["mrp"])}</s>' if p['price'] < p['mrp'] else '') + '</span>'
-# Bed size of a bedsheet, from the size printed on the pack. Used by the size buttons on the Bedsheets page.
+# Filter buttons on the Bedsheets and Dhothis pages. Bed size comes from the size printed on the pack.
 BED = {'175 x 225': 'Double cot', '177 x 274': 'Double cot', '225 x 250': 'King', '280 x 250': 'Super king'}
 def bed(p): return BED[re.search(r'1 bedsheet \((\d+ x \d+) cm\)', p['details'][0])[1]] if p['collection'] == 'Bedsheets' else ''
+def dhothi(p):   # a dhothi can be under two buttons, for example Single and Kavi
+    if p['collection'] != 'Dhothis': return []
+    n = p['name']
+    if 'Pocket' in n: return ['Pocket']
+    if 'Double' in n: return ['Double']
+    return ['Single'] + [k for k in ('Kavi', 'Black', 'Rainbow') if n.startswith(k)]
+def kinds(p): return [bed(p)] if bed(p) else dhothi(p)
+def buttons(key, label, every, names):
+    k = [x for p in P for x in kinds(p)]
+    return f'<div class="chips{" slide-x" if key == "type" else ""}" id="filter" data-key="{key}" role="group" aria-label="{label}"><button type="button" data-f="" aria-pressed="true">{every}</button>' + ''.join(f'<button type="button" data-f="{slug(z)}" aria-pressed="false">{z}{" dhothi" if z in ("Single", "Double", "Pocket") else ""} ({k.count(z)})</button>' for z in names) + '</div>'
 def card(p, lazy=True):
     t = f"{p['name']} {p['collection']} {p['lead']} {p['code']}".lower()
-    return f'<article class="card" data-p="{p["price"]}" data-t="{e(t)}"{f' data-size="{slug(bed(p))}"' if bed(p) else ''}><a href="{p["url"]}"><img src="{small(p["photos"][0])}" alt="{e(p["name"])}" width="540" height="540"{" loading=lazy" if lazy else ""}><h3>{e(p["name"])}</h3>{price(p)}</a></article>'
+    return f'<article class="card" data-p="{p["price"]}" data-t="{e(t)}"{f' data-f="{" ".join(slug(x) for x in kinds(p))}"' if kinds(p) else ''}><a href="{p["url"]}"><img src="{small(p["photos"][0])}" alt="{e(p["name"])}" width="540" height="540"{" loading=lazy" if lazy else ""}><h3>{e(p["name"])}</h3>{price(p)}</a></article>'
 def crumbs(items):
     h = ' / '.join(f'<a href="{u}">{e(n)}</a>' if u else f'<span aria-current="page">{e(n)}</span>' for n, u in items)
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, **({'item': BASE + u} if u else {})} for i, (n, u) in enumerate(items, 1)]}
@@ -96,9 +106,8 @@ listing('/shop/', 'All products', 'Every Kitex product in our Chalakudy store: b
 for s, n, c, par, d in PAGES:
     g = par or s; subs = [x for x in PAGES if x[3] == g]
     chips = '<nav class="chips" aria-label="Types">' + f'<a href="/shop/{g}/"{" aria-current=page" if s == g else ""}>All {e(PG[g][1].lower())}</a>' + ''.join(f'<a href="/shop/{x[0]}/"{" aria-current=page" if x[0] == s else ""}>{e(x[1])}</a>' for x in subs) + '</nav>' if subs else ''
-    if s == 'bedsheets':
-        k = [bed(p) for p in P if bed(p)]
-        chips = '<div class="chips" id="sizes" role="group" aria-label="Bed size"><button type="button" data-size="" aria-pressed="true">All sizes</button>' + ''.join(f'<button type="button" data-size="{slug(z)}" aria-pressed="false">{z} ({k.count(z)})</button>' for z in ('Double cot', 'King', 'Super king')) + '</div>'
+    if s == 'bedsheets': chips = buttons('size', 'Bed size', 'All sizes', ('Double cot', 'King', 'Super king'))
+    if s == 'dhothis': chips += buttons('type', 'Type of dhothi', 'All types', ('Single', 'Double', 'Pocket', 'Kavi', 'Black', 'Rainbow'))
     listing(f'/shop/{s}/', n, d, [p for p in P if p['collection'] in c], [('Home', '/')] + ([(PG[par][1], f'/shop/{par}/')] if par else []) + [(n, None)], chips, g)
 for p in P:
     leaf = PG[LEAF[p['collection']]]; par = leaf[3]

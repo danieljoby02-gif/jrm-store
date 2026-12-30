@@ -32,23 +32,27 @@
   // Search and sort on shop pages
   var grid = $('#grid'), q = $('#q'), sort = $('#sort');
   if (grid && sort) {
-    var cards = $$('.card', grid), first = cards.slice(), sizes = $$('#sizes button'), size = '';
+    var cards = $$('.card', grid), first = cards.slice(), filter = $('#filter'), opts = $$('#filter button'), only = '';
     var run = function () {
       var words = (q ? q.value : '').toLowerCase().split(/\s+/).filter(Boolean), n = 0;
-      cards.forEach(function (c) { var ok = words.every(function (w) { return c.dataset.t.indexOf(w) !== -1; }) && (!size || c.dataset.size === size); c.hidden = !ok; if (ok) n++; });
+      cards.forEach(function (c) { var ok = words.every(function (w) { return c.dataset.t.indexOf(w) !== -1; }) && (!only || (c.dataset.f || '').split(' ').indexOf(only) !== -1); c.hidden = !ok; if (ok) n++; });
       var l = first.slice(); if (sort.value) l.sort(function (a, b) { return (a.dataset.p - b.dataset.p) * (sort.value === 'low' ? 1 : -1); });
       l.forEach(function (c) { grid.appendChild(c); });
       $('#count').textContent = n ? n + (n === 1 ? ' product' : ' products') : 'Nothing matches. Try a shorter word, such as “lungi” or “king”.';
     };
     if (q) { q.value = new URLSearchParams(location.search).get('q') || ''; q.oninput = run; if (location.hash === '#search') q.focus(); }
-    // Bed size buttons. The choice is kept in the address, so it stays after going back and can be shared
-    var pick = function (v) { size = v; sizes.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.size === v); }); };
-    var want = new URLSearchParams(location.search).get('size');
-    if (sizes.some(function (b) { return b.dataset.size === want; })) pick(want);
-    sizes.forEach(function (b) { b.onclick = function () {
-      pick(b.dataset.size); run();
-      var u = new URL(location.href); if (size) u.searchParams.set('size', size); else u.searchParams.delete('size'); history.replaceState(null, '', u);
-    }; });
+    // Filter buttons (bed size, type of dhothi). The choice is kept in the address, so it stays after going back and can be shared
+    if (filter) {
+      var key = filter.dataset.key, want = new URLSearchParams(location.search).get(key);
+      var pick = function (v) { only = v; opts.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === v); }); };
+      opts.forEach(function (b) {
+        if (b.dataset.f && b.dataset.f === want) { pick(want); filter.scrollLeft = b.offsetLeft - filter.offsetLeft - 20; }
+        b.onclick = function () {
+          pick(b.dataset.f); run();
+          var u = new URL(location.href); if (only) u.searchParams.set(key, only); else u.searchParams.delete(key); history.replaceState(null, '', u);
+        };
+      });
+    }
     sort.onchange = run; run();
   }
 

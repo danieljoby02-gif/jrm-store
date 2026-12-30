@@ -65,6 +65,8 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid 
 .chips a,.chips button{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--ink);font-size:14px}
 .chips button{background:transparent;cursor:pointer}
 .chips a[aria-current],.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chips+.chips{margin-top:-8px}
+@media(max-width:700px){.chips.slide-x{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.chips.slide-x::-webkit-scrollbar{display:none}.chips.slide-x button{flex:none}}
 .tools{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
 .tools input,.tools select,.pick select{min-height:48px;border:1px solid var(--ink);background:transparent;padding:0 14px;border-radius:0;font-size:16px}
 .tools input{flex:1 1 280px;min-width:0}
