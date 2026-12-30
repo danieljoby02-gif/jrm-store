@@ -112,7 +112,7 @@ fieldset{border:0;padding:0;margin:0}
 .sum .pin{display:grid;gap:8px;justify-content:stretch}.pin label{font-weight:500}
 .pin input{min-height:48px;width:100%;border:1px solid var(--ink);border-radius:var(--r);background:transparent;padding:0 16px;font-size:16px}
 .pin .bad{color:#A3201D}.pin input[aria-invalid=true]{border-color:#A3201D}
-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:40px;font-size:15px}
 footer .cols a{display:flex;align-items:center;min-height:40px}
 footer .cols .logo{min-height:44px}
 footer .end{border-top:1px solid var(--ink);padding-top:22px;padding-bottom:36px;font-size:14px;color:var(--soft)}
@@ -241,3 +241,8 @@ footer strong{font-family:var(--serif);font-weight:400;font-size:24px}
 @media(max-width:1000px){.visit{grid-template-columns:minmax(0,1fr);gap:28px}.side .map{height:300px}}
 @media(max-width:640px){.inside{display:flex;gap:12px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.inside::-webkit-scrollbar{display:none}.inside img{flex:0 0 78%;width:78%;scroll-snap-align:center}.side .btn{width:100%}}
 .card .sz{display:block;font-size:14px;margin:2px 0 4px}
+
+/* Delivery, returns, terms, privacy, contact */
+.info-page{padding-top:12px;padding-bottom:72px}.info-page>*{max-width:720px}.info-page .lead{margin-top:14px}
+.info-page h2{font-size:28px;line-height:1.2;margin:36px 0 10px}.info-page p:not(.lead){line-height:1.65;margin-bottom:8px}.info-page a,.note a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){footer .cols>div:first-child{grid-column:1/-1}}

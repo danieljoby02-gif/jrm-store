@@ -51,6 +51,9 @@ def small(f):
     if not os.path.exists(o): Image.open('catalogue/' + f).convert('RGB').resize((540, 540), Image.LANCZOS).save(o, quality=80)
     return '/' + o
 ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+# Delivery, returns and other information pages. DAYS and the return rules are a draft until the store confirms them.
+DAYS = 5
+INFO = [('delivery-and-payment', 'Delivery and payment'), ('returns', 'Returns and exchanges'), ('terms', 'Terms'), ('privacy', 'Privacy'), ('contact', 'About and contact')]
 urls = []
 def page(path, title, desc, body, active='', ld=None, img=None, index=True):
     nav = ''.join(f'<a href="/shop/{x[0]}/"{" aria-current=page" if active == x[0] else ""}>{e(x[1])}</a>' for x in TOP)
@@ -70,6 +73,7 @@ def page(path, title, desc, body, active='', ld=None, img=None, index=True):
 <main id="main">{body}</main>
 <footer><div class="wrap cols"><div><a class="logo" href="/"><img src="{LOGO}" alt="Kitex" width="112" height="36"><span>Exclusive Store</span></a><p class="muted">{e(ADDRESS)}</p></div>
 <div><strong>Shop</strong>{''.join(f'<a href="/shop/{x[0]}/">{e(x[1])}</a>' for x in TOP)}<a href="/shop/">All products</a></div>
+<div><strong>Help</strong>{"".join(f'<a href="/{x[0]}/">{e(x[1])}</a>' for x in INFO)}</div>
 <div><strong>Contact</strong><a href="https://wa.me/{WA}">WhatsApp</a><a href="tel:+{WA}">{PHONE}</a><a href="{e(MAPS)}">Directions</a></div>
 <div><strong>Follow</strong><a href="{INSTA}">Instagram</a><a href="{FB}">Facebook</a></div></div>
 <div class="wrap end">{e(STORE)} is run by JRM Enterprise.</div></footer>
@@ -112,7 +116,7 @@ SORT = '<select id="sort" aria-label="Sort"><option value="">Our order</option><
 def listing(path, name, desc, items, trail, chips='', active='', search=''):
     c, ld = crumbs(trail)
     page(path, f'{name} | {STORE}', desc, f'''{c}<section class="shop"><div class="wrap"><div class="head"><h1>{e(name)}</h1><span class="muted" id="count" aria-live="polite">{len(items)} products</span></div>{chips}<div class="tools">{search}{SORT}</div><div class="grid" id="grid">{''.join(card(p, i > 7) for i, p in enumerate(items))}</div></div></section>''', active, [ld], '/catalogue/' + items[0]['photos'][0])
-for d in ('shop', 'products', 'bag'): shutil.rmtree(d, ignore_errors=True)
+for d in ('shop', 'products', 'bag', *(x[0] for x in INFO)): shutil.rmtree(d, ignore_errors=True)
 listing('/shop/', 'All products', 'Every Kitex product in our Chalakudy store: bedsheets, dhothis, lungis, innerwear and bags.', P, [('Home', '/'), ('All products', None)], search='<input id="q" type="search" placeholder="Search, for example: king bedsheet" aria-label="Search products">')
 for s, n, c, par, d in PAGES:
     g = par or s; subs = [x for x in PAGES if x[3] == g]
@@ -140,11 +144,50 @@ for p in P:
 <div class="info"><h1>{e(p['name'])}</h1><div>{price(p)}{off}<div class="note">Inclusive of all taxes</div></div><p class="lead">{e(p['lead'])}</p>
 <form id="buy" data-code="{p['code']}" class="info">{sz}<div><button class="btn">Add to bag</button></div><div class="msg" role="status"></div></form>
 <div class="details"><h2>Details</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in p['details'])}<li>Made in India by Kitex</li><li>Product code: {p['code']}</li></ul></div>
+<p class="note">{"Innerwear cannot be returned or exchanged unless it is damaged, faulty or not what you ordered." if p["collection"] in INNER else f"Returns and exchanges within {DAYS} days of delivery."} <a href="/returns/">See the rules</a></p>
 <p class="note">{who} created with AI. The colour and design are matched to the real product.</p></div></div>
 <section class="sec" style="border-top:1px solid var(--ink)"><div class="wrap"><div class="head"><h2>You may also like</h2><a class="cap" href="/shop/{leaf[0]}/">All {e(leaf[1].lower())}</a></div><div class="grid">{''.join(card(q) for q in more)}</div></div></section>''', par or leaf[0], [prod, ld], '/catalogue/' + ph[0])
 page('/bag/', f'Your bag | {STORE}', 'The items in your bag.', '''<section class="shop" id="bag" style="padding-top:48px"><div class="wrap"><div class="head"><h1>Your bag</h1></div>
 <div id="empty" hidden><p style="margin-bottom:24px">Your bag is empty.</p><a class="btn" href="/shop/">See all products</a></div>
-<div class="bag" id="full" hidden><div id="lines"></div><div class="sum"><div><span>Subtotal</span><strong id="total"></strong></div><p class="note">Delivery charge is extra. We confirm stock and the delivery charge on WhatsApp before you pay.</p><div class="pin"><label for="pin">Delivery pincode (optional)</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" aria-describedby="pin-msg"><p class="note" id="pin-msg" role="status">Helps us tell you the delivery charge faster.</p></div><a class="btn" id="order" target="_blank" rel="noopener" href="https://wa.me/919188113804">Order on WhatsApp</a></div></div></div></section>''', index=False)
+<div class="bag" id="full" hidden><div id="lines"></div><div class="sum"><div><span>Subtotal</span><strong id="total"></strong></div><p class="note">Delivery charge is extra. We confirm stock and the delivery charge on WhatsApp before you pay. No cash on delivery. <a href="/delivery-and-payment/">Delivery and payment</a></p><div class="pin"><label for="pin">Delivery pincode (optional)</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" aria-describedby="pin-msg"><p class="note" id="pin-msg" role="status">Helps us tell you the delivery charge faster.</p></div><a class="btn" id="order" target="_blank" rel="noopener" href="https://wa.me/919188113804">Order on WhatsApp</a></div></div></div></section>''', index=False)
+WAL = f'<a href="https://wa.me/{WA}">WhatsApp</a>'; TEL = f'<a href="tel:+{WA}">{PHONE}</a>'
+TEXT = {
+ 'delivery-and-payment': ('How we deliver across India, and how to pay.', [
+  ('Where we deliver', ['We deliver all over India by India Post.', 'You can also buy at our store in Chalakudy.']),
+  ('Delivery charge', ['The customer pays the delivery charge on every order. It depends on the weight of the parcel and the place.', 'We tell you the exact charge on WhatsApp before you pay.']),
+  ('How an order works', ['1. Add products to your bag and tap “Order on WhatsApp”.', '2. We check the stock and tell you the total with delivery, and when to expect your parcel.', '3. You pay, and we pack and send your order.', '4. We share the India Post tracking number, so you can follow the parcel.']),
+  ('Payment', ['You can pay by UPI.', 'We do not offer cash on delivery.', 'We never ask for your UPI PIN, card PIN or OTP.'])]),
+ 'returns': ('How to return or exchange something you bought from our website.', [
+  ('Time limit', [f'You can ask for a return or an exchange within {DAYS} days of delivery.']),
+  ('If we made a mistake', ['If the product is damaged, faulty or not what you ordered, send us photos on WhatsApp.', 'We pay to get it back. You can choose a replacement, if it is in stock, or a full refund including the delivery charge.', 'This also applies to innerwear.']),
+  ('If you want another size, colour or product, or have changed your mind', ['You pay to send it back to our store. For an exchange, you also pay the delivery charge of the new parcel.', 'For a refund, we return the price of the product. The first delivery charge is not refunded.']),
+  ('Condition of the product', ['It must be unused and unwashed, with its tags and original packing.', 'For hygiene reasons, innerwear cannot be returned or exchanged, unless it is damaged, faulty or not what you ordered.']),
+  ('How to ask', [f'Message us on {WAL} or call {TEL} with your name and the product. Please wait for our reply before you send anything back.', f'Return address: {e(STORE)}, {e(ADDRESS)}']),
+  ('Refunds', ['We check the product when it reaches us, and send the refund within 7 working days to the account you paid from.']),
+  ('Cancelling an order', ['You can cancel any time before we send the parcel, and get a full refund.'])]),
+ 'terms': ('The terms for buying from our website.', [
+  ('Who we are', [f'{e(STORE)} is run by JRM Enterprise, {e(ADDRESS)}.']),
+  ('Prices', ['Prices are in Indian rupees and include all taxes. The delivery charge is extra.', 'If a price on the website is wrong, we tell you before you pay, and you can cancel.']),
+  ('Orders', ['Sending a WhatsApp message is a request to buy. The order is confirmed when we have checked the stock and received your payment.', 'If something is out of stock, we tell you. If you have already paid for it, we refund the full amount.']),
+  ('Photos', ['The backgrounds in our photos, and the models, are created with AI. The colours and designs are matched to the real products.']),
+  ('Warranty', ['Where a product has a warranty, it is written on its page. Keep your bill to use it.']),
+  ('Delivery and returns', ['See <a href="/delivery-and-payment/">Delivery and payment</a> and <a href="/returns/">Returns and exchanges</a>.']),
+  ('Law', ['Indian law applies to these terms. Nothing here takes away the rights you have as a consumer.'])]),
+ 'privacy': ('What we do with your information.', [
+  ('What we ask for', ['When you order on WhatsApp, we ask for your name, phone number, delivery address and what you want to buy.']),
+  ('How we use it', ['Only to handle your order, deliver it, help with returns, and keep the bills and records the law asks for.', 'We do not sell your information.']),
+  ('Who else sees it', ['India Post gets your name, address and phone number to deliver the parcel.', 'Your payment is handled by your bank or UPI app. We do not see your PIN or card number.', 'WhatsApp, and the Google map on our home page, follow their own privacy rules.']),
+  ('On this website', ['Your bag is saved only on your own phone or computer. This website has no accounts and no advertising trackers.']),
+  ('Your choice', [f'To see, correct or delete the information we have about you, message us on {WAL} or call {TEL}. We may have to keep some bills by law.'])]),
+ 'contact': ('Our store in Chalakudy, and how to reach us.', [
+  ('About us', ['We are a Kitex Exclusive Store on Old NH Road, Chalakudy, run by JRM Enterprise. We sell Kitex bedsheets, dhothis, lungis, innerwear, backpacks and trolley bags.']),
+  ('Talk to us', [f'WhatsApp or call: {TEL}', 'We are open every day, 10 AM to 9 PM.']),
+  ('Visit us', [f'{e(ADDRESS)}', f'<a href="{e(MAPS)}">Get directions</a>']),
+  ('Complaints', [f'If something went wrong with your order, message us on {WAL} or call {TEL}, and we will help you.'])]),
+}
+for s_, n_ in INFO:
+    c, ld = crumbs([('Home', '/'), (n_, None)]); d_, parts = TEXT[s_]
+    page(f'/{s_}/', f'{n_} | {STORE}', d_, f'{c}<section class="shop"><div class="wrap info-page"><h1>{e(n_)}</h1><p class="lead">{e(d_)}</p>' + ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{x}</p>' for x in ps) for h, ps in parts) + '</div></section>', '', [ld])
 # Full width hero. Each photo is shown whole, and tools/widen.py extends its own background to fill the width behind the text.
 # To use a wide photo (from Kitex or Flow): save it as static/hero/NAME.jpg, with a square NAME-phone.jpg, and write NAME in place of the product number. Its text sits in the middle.
 HERO = [  # photo, small line, headline (the <em> word is in italics), button
