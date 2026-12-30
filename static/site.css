@@ -240,3 +240,4 @@ footer strong{font-family:var(--serif);font-weight:400;font-size:24px}
 .inside img{width:100%;height:auto;border-radius:var(--ri)}
 @media(max-width:1000px){.visit{grid-template-columns:minmax(0,1fr);gap:28px}.side .map{height:300px}}
 @media(max-width:640px){.inside{display:flex;gap:12px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.inside::-webkit-scrollbar{display:none}.inside img{flex:0 0 78%;width:78%;scroll-snap-align:center}.side .btn{width:100%}}
+.card .sz{display:block;font-size:14px;margin:2px 0 4px}

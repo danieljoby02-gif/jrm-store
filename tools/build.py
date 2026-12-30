@@ -100,9 +100,10 @@ def kinds(p):
 def buttons(key, label, every, items, names, count=True):
     k = [x for p in items for x in kinds(p)]; assert set(k) == set(names), (label, set(k) ^ set(names))
     return f'<div class="chips{" slide-x" if len(names) > 4 or key == "bag" else ""}" id="filter" data-key="{key}" role="group" aria-label="{label}"><button type="button" data-f="" aria-pressed="true">{every}</button>' + ''.join(f'<button type="button" data-f="{slug(z)}" aria-pressed="false">{z}{" dhothi" if z in ("Single", "Double", "Pocket") else ""}{f" ({k.count(z)})" if count else ""}</button>' for z in names) + '</div>'
+def sizes(p): return f'<span class="sz">{"Sizes" if len(p["sizes"]) > 1 else "Size"}: {e(", ".join(z.replace(" ", chr(160)) for z in p["sizes"]))}</span>' if p['sizes'] else ''
 def card(p, lazy=True):
     t = f"{p['name']} {p['collection']} {p['lead']} {p['code']}".lower()
-    return f'<article class="card" data-p="{p["price"]}" data-t="{e(t)}"{f' data-f="{" ".join(slug(x) for x in kinds(p))}"' if kinds(p) else ''}><a href="{p["url"]}"><img src="{small(p["photos"][0])}" alt="{e(p["name"])}" width="540" height="540"{" loading=lazy" if lazy else ""}><h3>{e(p["name"])}</h3>{price(p)}</a></article>'
+    return f'<article class="card" data-p="{p["price"]}" data-t="{e(t)}"{f' data-f="{" ".join(slug(x) for x in kinds(p))}"' if kinds(p) else ''}><a href="{p["url"]}"><img src="{small(p["photos"][0])}" alt="{e(p["name"])}" width="540" height="540"{" loading=lazy" if lazy else ""}><h3>{e(p["name"])}</h3>{sizes(p)}{price(p)}</a></article>'
 def crumbs(items):
     h = ' / '.join(f'<a href="{u}">{e(n)}</a>' if u else f'<span aria-current="page">{e(n)}</span>' for n, u in items)
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, **({'item': BASE + u} if u else {})} for i, (n, u) in enumerate(items, 1)]}
