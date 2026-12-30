@@ -22,6 +22,9 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace("'", '')).strip('-
 for p in P: p['slug'] = slug(p['name']); p['url'] = f"/products/{p['slug']}/"
 assert len({p['slug'] for p in P}) == len(P)
 N = {p['no']: p for p in P}
+# Home page and link previews use bedsheet photos without the size written on them
+PLAIN = {89: '089-1.jpg', 106: '106-1.jpg', 118: '118-plain-v3.jpg'}
+plain = lambda n: PLAIN.get(n, N[n]['photos'][0])
 # page slug, name, collections, parent group, text for Google
 C = lambda *c: set(c)
 PAGES = [
@@ -56,7 +59,7 @@ def page(path, title, desc, body, active='', ld=None, img=None, index=True):
     t = f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
-<link rel="canonical" href="{BASE}{path}"><meta property="og:site_name" content="{e(STORE)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}{img or '/catalogue/' + N[89]['photos'][0]}">
+<link rel="canonical" href="{BASE}{path}"><meta property="og:site_name" content="{e(STORE)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}{img or '/catalogue/' + plain(89)}">
 <link rel="preload" href="/static/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/site.css">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '</script>' for x in (ld or []))}</head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,14 +129,14 @@ def slide(i, pic, line, title, btn):
     h = 'h1' if i == 0 else 'h2'
     if isinstance(pic, str): big, phone, alt = f'/static/hero/{pic}.jpg', f'/static/hero/{pic}-phone.jpg', 'Folded dhothis, checked lungis and printed cotton on a wooden table'
     else:
-        f = N[pic]['photos'][0]; widen('catalogue/' + f, 'static/hero/' + f); big, phone, alt = '/static/hero/' + f, '/catalogue/' + f, N[pic]['name']
+        f = plain(pic); widen('catalogue/' + f, 'static/hero/' + f); big, phone, alt = '/static/hero/' + f, '/catalogue/' + f, N[pic]['name']
     return f'<div class="slide{" on" if i == 0 else ""}{" mid" if isinstance(pic, str) else ""}" role="group" aria-label="{i + 1} of {len(HERO)}"{"" if i == 0 else " inert"}><picture><source media="(max-width:700px)" srcset="{phone}"><img class="pic" src="{big}" alt="{e(alt)}"{"" if i == 0 else " fetchpriority=low"}></picture><div class="shade"></div><div class="wrap txt"><p>{e(line)}</p><{h}>{title}</{h}><a class="btn" href="{btn[1]}">{e(btn[0])}</a></div></div>'
 S = [slide(i, *x) for i, x in enumerate(HERO)]
 CATS = [('bedsheets', 118), ('dhothis', 69), ('lungis', 4), ('mens-wraps', 35), ('mens-briefs', 43), ('womens-innerwear', 130), ('backpacks', 82), ('trolley-bags', 64)]
 site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': STORE, 'alternateName': ['Kitex EBO Chalakudy', 'jrmclothing.in'], 'url': BASE + '/'}
 shop = {'@context': 'https://schema.org', '@type': 'ClothingStore', 'name': STORE, 'legalName': 'JRM Enterprise', 'url': BASE + '/', 'telephone': PHONE, 'address': {'@type': 'PostalAddress', 'streetAddress': 'Ground Floor, Swarnam Gateway Building, Old NH Road', 'addressLocality': 'Chalakudy', 'addressRegion': 'Kerala', 'postalCode': '680307', 'addressCountry': 'IN'}, 'openingHours': 'Mo-Su 10:00-21:00', 'sameAs': [INSTA, FB]}
 page('/', f'{STORE} | Bedsheets, Dhothis, Lungis, Innerwear and Bags', 'Shop Kitex bedsheets, dhothis, lungis, innerwear, school bags and trolley bags from the Kitex Exclusive Store on Old NH Road, Chalakudy.', f'''<section class="hero" aria-label="Featured"><div class="slides">{''.join(S)}</div><div class="wrap ctrl"><div class="dots">{''.join(f'<button aria-label="Slide {i + 1}" aria-current="{str(i == 0).lower()}"><i></i></button>' for i in range(len(HERO)))}</div><button class="icon" id="pause" aria-label="Pause slides"></button></div></section>
-<section class="sec types"><div class="wrap"><div class="head"><h2>Shop by type</h2><a class="cap" href="/shop/">All products</a></div><div class="cats">{''.join(f'<a href="/shop/{s}/"><img src="{small(N[n]["photos"][0])}" alt="" width="540" height="540" loading="lazy"><span class="cap">{e(PG[s][1])}</span></a>' for s, n in CATS)}</div></div></section>
+<section class="sec types"><div class="wrap"><div class="head"><h2>Shop by type</h2><a class="cap" href="/shop/">All products</a></div><div class="cats">{''.join(f'<a href="/shop/{s}/"><img src="{small(plain(n))}" alt="" width="540" height="540" loading="lazy"><span class="cap">{e(PG[s][1])}</span></a>' for s, n in CATS)}</div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>From our shelves</h2></div><div class="grid">{''.join(card(N[n]) for n in (36, 97, 75, 87, 78, 122, 3, 65))}</div></div></section>
 <section class="sec"><div class="wrap"><div class="banner"><picture><source media="(max-width:700px)" srcset="/static/store-banner-small.jpg"><img src="/static/store-banner.jpg" alt="Folded printed bedsheets and cream dhothis on a wooden bench" width="2200" height="1238" loading="lazy"></picture><div class="about"><h2>Your Kitex store<br>in Chalakudy</h2><p>We sell only Kitex: bedsheets, dhothis, lungis, innerwear and bags. See it here, then come in and feel the cloth, or order from home.</p></div></div></div></section>
 <section class="sec" id="store"><div class="wrap"><div class="visit"><img class="front" src="/static/shop-photos/front.jpg" alt="The front of Kitex Exclusive Store, Chalakudy, with its red signboard" width="1200" height="1362" loading="lazy"><div class="side"><h2>Visit the store</h2><dl class="facts" style="margin:0"><div><dt>Address</dt><dd><a href="{e(PLACE)}" target="_blank" rel="noopener">{e(ADDRESS)}</a></dd></div><div><dt>Hours</dt><dd>{HOURS}</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="https://wa.me/{WA}">{PHONE}</a></dd></div></dl><a class="btn" href="{e(MAPS)}">Get directions</a><div class="mapbox"><iframe class="map" src="{e(MAP_EMBED)}" title="Map" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="maplink" href="{e(PLACE)}" target="_blank" rel="noopener" aria-label="Open Kitex Exclusive Store, Chalakudy in Google Maps"></a></div></div></div><div class="inside">{''.join(f'<img src="/static/shop-photos/{n}.jpg" alt="{a}" width="1000" height="750" loading="lazy">' for n, a in (('dhothis', 'Shelves of folded dhothis and towels inside the store'), ('bedsheets', 'Baby wear and shelves of Kitex bedsheets inside the store'), ('bags', 'Trolley bags and school bags inside the store')))}</div></div></section>''', ld=[site, shop], img='/catalogue/' + N[106]['photos'][0])
