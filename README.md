@@ -1,31 +1,6 @@
-# Homepage – Premium minimal — design reference
+# Kitex Exclusive Store, Chalakudy: online store
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
-
-## Contents
-
-- `index.html` — the Premium homepage artboard, the main store page (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `project/` — all canvas artboards (`Premium-Home.dc.html`, `Main.dc.html`,
-  `Foundation.dc.html`) and the canvas index `canvas.json`
-- `assets/` — files uploaded to the design (images, fonts, media)
-- `support.js`, `vendor/react*.js` — the runtime that renders the
-  component in a browser; not part of the design.
-
-## Uploaded files
-
-Images, fonts and media uploaded to the design are written once each under
-`assets/` — 17 in this export — and the exported files refer to them there. A
-reference a script puts together while the page runs (for example
-`"/_blob/" + id`) is not rewritten and does not load from this folder.
-
-## Viewing
-
-Serve the folder (e.g. `python3 -m http.server`) and open `index.html`;
-some browsers block the scripts over file://.
+- `tools/products.json`: product data. `tools/build.py`: makes every page. Run `python3 tools/build.py` after a change.
+- `catalogue/`: product photos. WhatsApp uses these links too, so add files but never rename or delete them.
+- `static/`: styles, script, fonts, home page photos.
+- `LIVE = False` in `tools/build.py` keeps the site hidden from Google until launch.

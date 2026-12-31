@@ -51,7 +51,7 @@ def small(f):
     if not os.path.exists(o): Image.open('catalogue/' + f).convert('RGB').resize((540, 540), Image.LANCZOS).save(o, quality=80)
     return '/' + o
 ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
-# Delivery, returns and other information pages. DAYS and the return rules are a draft until the store confirms them.
+# Delivery, returns and other information pages. DAYS and the return rules were confirmed by Dani on 31 Dec 2026.
 DAYS = 5
 INFO = [('delivery-and-payment', 'Delivery and payment'), ('returns', 'Returns and exchanges'), ('terms', 'Terms'), ('privacy', 'Privacy'), ('contact', 'About and contact')]
 urls = []
@@ -150,6 +150,7 @@ for p in P:
 page('/bag/', f'Your bag | {STORE}', 'The items in your bag.', '''<section class="shop" id="bag" style="padding-top:48px"><div class="wrap"><div class="head"><h1>Your bag</h1></div>
 <div id="empty" hidden><p style="margin-bottom:24px">Your bag is empty.</p><a class="btn" href="/shop/">See all products</a></div>
 <div class="bag" id="full" hidden><div id="lines"></div><div class="sum"><div><span>Subtotal</span><strong id="total"></strong></div><p class="note">Delivery charge is extra. We confirm stock and the delivery charge on WhatsApp before you pay. No cash on delivery. <a href="/delivery-and-payment/">Delivery and payment</a></p><div class="pin"><label for="pin">Delivery pincode (optional)</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" aria-describedby="pin-msg"><p class="note" id="pin-msg" role="status">Helps us tell you the delivery charge faster.</p></div><a class="btn" id="order" target="_blank" rel="noopener" href="https://wa.me/919188113804">Order on WhatsApp</a></div></div></div></section>''', index=False)
+MAIL = 'kitexebo.chalakudy@gmail.com'; EML = f'<a href="mailto:{MAIL}">{MAIL}</a>'; OFFICER = 'Joby Raphy Mechery'
 WAL = f'<a href="https://wa.me/{WA}">WhatsApp</a>'; TEL = f'<a href="tel:+{WA}">{PHONE}</a>'
 TEXT = {
  'delivery-and-payment': ('How we deliver across India, and how to pay.', [
@@ -162,7 +163,7 @@ TEXT = {
   ('If we made a mistake', ['If the product is damaged, faulty or not what you ordered, send us photos on WhatsApp.', 'We pay to get it back. You can choose a replacement, if it is in stock, or a full refund including the delivery charge.', 'This also applies to innerwear.']),
   ('If you want another size, colour or product, or have changed your mind', ['You pay to send it back to our store. For an exchange, you also pay the delivery charge of the new parcel.', 'For a refund, we return the price of the product. The first delivery charge is not refunded.']),
   ('Condition of the product', ['It must be unused and unwashed, with its tags and original packing.', 'For hygiene reasons, innerwear cannot be returned or exchanged, unless it is damaged, faulty or not what you ordered.']),
-  ('How to ask', [f'Message us on {WAL} or call {TEL} with your name and the product. Please wait for our reply before you send anything back.', f'Return address: {e(STORE)}, {e(ADDRESS)}']),
+  ('How to ask', [f'Message us on {WAL}, call {TEL} or email {EML} with your name and the product. Please wait for our reply before you send anything back.', f'Return address: {e(STORE)}, {e(ADDRESS)}']),
   ('Refunds', ['We check the product when it reaches us, and send the refund within 7 working days to the account you paid from.']),
   ('Cancelling an order', ['You can cancel any time before we send the parcel, and get a full refund.'])]),
  'terms': ('The terms for buying from our website.', [
@@ -178,12 +179,12 @@ TEXT = {
   ('How we use it', ['Only to handle your order, deliver it, help with returns, and keep the bills and records the law asks for.', 'We do not sell your information.']),
   ('Who else sees it', ['India Post gets your name, address and phone number to deliver the parcel.', 'Your payment is handled by your bank or UPI app. We do not see your PIN or card number.', 'WhatsApp, and the Google map on our home page, follow their own privacy rules.']),
   ('On this website', ['Your bag is saved only on your own phone or computer. This website has no accounts and no advertising trackers.']),
-  ('Your choice', [f'To see, correct or delete the information we have about you, message us on {WAL} or call {TEL}. We may have to keep some bills by law.'])]),
+  ('Your choice', [f'To see, correct or delete the information we have about you, message us on {WAL}, call {TEL} or email {EML}. We may have to keep some bills by law.'])]),
  'contact': ('Our store in Chalakudy, and how to reach us.', [
   ('About us', ['We are a Kitex Exclusive Store on Old NH Road, Chalakudy, run by JRM Enterprise. We sell Kitex bedsheets, dhothis, lungis, innerwear, backpacks and trolley bags.']),
-  ('Talk to us', [f'WhatsApp or call: {TEL}', 'We are open every day, 10 AM to 9 PM.']),
+  ('Talk to us', [f'WhatsApp or call: {TEL}', f'Email: {EML}', 'We are open every day, 10 AM to 9 PM.']),
   ('Visit us', [f'{e(ADDRESS)}', f'<a href="{e(MAPS)}">Get directions</a>']),
-  ('Complaints', [f'If something went wrong with your order, message us on {WAL} or call {TEL}, and we will help you.'])]),
+  ('Complaints', [f'If something went wrong with your order, please contact our grievance officer: {OFFICER}, {e(STORE)}.', f'WhatsApp or call {TEL}, or email {EML}.', 'We reply to every complaint within 48 hours, and settle it within one month.'])]),
 }
 for s_, n_ in INFO:
     c, ld = crumbs([('Home', '/'), (n_, None)]); d_, parts = TEXT[s_]
