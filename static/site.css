@@ -245,4 +245,4 @@ footer strong{font-family:var(--serif);font-weight:400;font-size:24px}
 /* Delivery, returns, terms, privacy, contact */
 .info-page{padding-top:12px;padding-bottom:72px}.info-page>*{max-width:720px}.info-page .lead{margin-top:14px}
 .info-page h2{font-size:28px;line-height:1.2;margin:36px 0 10px}.info-page p:not(.lead){line-height:1.65;margin-bottom:8px}.info-page a,.note a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1000px){footer .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:1200px){footer .cols{grid-template-columns:repeat(4,1fr)}footer .cols>div:first-child{grid-column:1/-1}}@media(max-width:700px){footer .cols{grid-template-columns:1fr 1fr}}
