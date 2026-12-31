@@ -1,6 +1,6 @@
 {
   // Settings for hosting the store on Cloudflare as plain files (no code runs on the server)
-  "name": "kitex-chalakudy",
+  "name": "jrm-store",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./" }
 }
