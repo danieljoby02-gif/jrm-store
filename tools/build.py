@@ -62,6 +62,7 @@ def page(path, title, desc, body, active='', ld=None, img=None, index=True):
     t = f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/static/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{BASE}{path}"><meta property="og:site_name" content="{e(STORE)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}{img or '/catalogue/' + plain(89)}">
 <link rel="preload" href="/static/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/site.css">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '</script>' for x in (ld or []))}</head><body>
