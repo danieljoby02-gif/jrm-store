@@ -51,8 +51,11 @@ def small(f):
     if not os.path.exists(o): Image.open('catalogue/' + f).convert('RGB').resize((540, 540), Image.LANCZOS).save(o, quality=80)
     return '/' + o
 ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
-# Delivery, returns and other information pages. DAYS and the return rules were confirmed by Dani on 31 Dec 2026.
+# Delivery, returns and other information pages. DAYS and the return rules were confirmed by Dani on 31 Dec 2026, and changed on 2 Jan 2027 to follow Kitex's own policy (no innerwear returns).
 DAYS = 5
+# Disclaimers asked for by Dani on 2 Jan 2027, shown on every product page and in the terms.
+LOOK = 'The colour or look of the product may vary slightly because of lighting and your screen settings.'
+LABEL = 'The label or pack may have more details than this page, or different ones. Please read it before you use the product.'
 INFO = [('delivery-and-payment', 'Delivery and payment'), ('returns', 'Returns and exchanges'), ('terms', 'Terms'), ('privacy', 'Privacy'), ('contact', 'About and contact')]
 urls = []
 def page(path, title, desc, body, active='', ld=None, img=None, index=True):
@@ -145,8 +148,9 @@ for p in P:
 <div class="info"><h1>{e(p['name'])}</h1><div>{price(p)}{off}<div class="note">Inclusive of all taxes</div></div><p class="lead">{e(p['lead'])}</p>
 <form id="buy" data-code="{p['code']}" class="info">{sz}<div><button class="btn">Add to bag</button></div><div class="msg" role="status"></div></form>
 <div class="details"><h2>Details</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in p['details'])}<li>Made in India by Kitex</li><li>Product code: {p['code']}</li></ul></div>
-<p class="note">{"Innerwear cannot be returned or exchanged unless it is damaged, faulty or not what you ordered." if p["collection"] in INNER else f"Returns and exchanges within {DAYS} days of delivery."} <a href="/returns/">See the rules</a></p>
-<p class="note">{who} created with AI. The colour and design are matched to the real product.</p></div></div>
+<p class="note">{"For hygiene reasons, innerwear cannot be returned or exchanged." if p["collection"] in INNER else f"Returns and exchanges within {DAYS} days of delivery."} <a href="/returns/">See the rules</a></p>
+<p class="note">{who} created with AI. The colour and design are matched to the real product.</p>
+<p class="note">{LOOK}</p><p class="note">{LABEL}</p></div></div>
 <section class="sec" style="border-top:1px solid var(--ink)"><div class="wrap"><div class="head"><h2>You may also like</h2><a class="cap" href="/shop/{leaf[0]}/">All {e(leaf[1].lower())}</a></div><div class="grid">{''.join(card(q) for q in more)}</div></div></section>''', par or leaf[0], [prod, ld], '/catalogue/' + ph[0])
 page('/bag/', f'Your bag | {STORE}', 'The items in your bag.', '''<section class="shop" id="bag" style="padding-top:48px"><div class="wrap"><div class="head"><h1>Your bag</h1></div>
 <div id="empty" hidden><p style="margin-bottom:24px">Your bag is empty.</p><a class="btn" href="/shop/">See all products</a></div>
@@ -160,18 +164,21 @@ TEXT = {
   ('How an order works', ['1. Add products to your bag and tap “Order on WhatsApp”.', '2. We check the stock and tell you the total with delivery, and when to expect your parcel.', '3. You pay, and we pack and send your order.', '4. We share the India Post tracking number, so you can follow the parcel.']),
   ('Payment', ['You can pay by UPI.', 'We do not offer cash on delivery.', 'We never ask for your UPI PIN, card PIN or OTP.'])]),
  'returns': ('How to return or exchange something you bought from our website.', [
-  ('Time limit', [f'You can ask for a return or an exchange within {DAYS} days of delivery.']),
-  ('If we made a mistake', ['If the product is damaged, faulty or not what you ordered, send us photos on WhatsApp.', 'We pay to get it back. You can choose a replacement, if it is in stock, or a full refund including the delivery charge.', 'This also applies to innerwear.']),
+  ('Innerwear cannot be returned', ['For hygiene reasons, we strictly do not accept returns or exchanges of innerwear. This includes briefs, trunks, boxers and bras. Please check the size before you order.', f'If the innerwear you receive is damaged or is not what you ordered, do not use it. Send us photos on WhatsApp within {DAYS} days of delivery.']),
+  ('Time limit for other products', [f'Ask for a return or an exchange within {DAYS} days of delivery. These rules are only for products bought on this website.']),
+  ('If we made a mistake', ['If the product is damaged, faulty or not what you ordered, or we sent the wrong size, send us photos on WhatsApp.', 'We pay to get it back. You can choose a replacement, if it is in stock, or a full refund including the delivery charge.']),
   ('If you want another size, colour or product, or have changed your mind', ['You pay to send it back to our store. For an exchange, you also pay the delivery charge of the new parcel.', 'For a refund, we return the price of the product. The first delivery charge is not refunded.']),
-  ('Condition of the product', ['It must be unused and unwashed, with its tags and original packing.', 'For hygiene reasons, innerwear cannot be returned or exchanged, unless it is damaged, faulty or not what you ordered.']),
+  ('Condition of the product', ['You can try it on for fit, but it must be unused and unwashed, with no stains, marks, stitches or holes.', 'Send it back with all its tags, its original packing and the original bill.']),
+  ('Offers and free products', ['Products sold under a special offer, and free products, can be returned only if they are damaged, faulty or not what you ordered.']),
   ('How to ask', [f'Message us on {WAL}, call {TEL} or email {EML} with your name and the product. Please wait for our reply before you send anything back.', f'Return address: {e(STORE)}, {e(ADDRESS)}']),
-  ('Refunds', ['We check the product when it reaches us, and send the refund within 7 working days to the account you paid from.']),
+  ('Refunds', ['We check the product when it reaches us. If it meets these rules, we send the refund within 7 working days to the account you paid from. Your bank may take some more days to show it.', 'If it does not meet these rules, we tell you why and send the same product back to you.', 'We do not give refunds in cash or by cheque.']),
   ('Cancelling an order', ['You can cancel any time before we send the parcel, and get a full refund.'])]),
  'terms': ('The terms for buying from our website.', [
   ('Who we are', [f'{e(STORE)} is run by JRM Enterprise, {e(ADDRESS)}.']),
   ('Prices', ['Prices are in Indian rupees and include all taxes. The delivery charge is extra.', 'If a price on the website is wrong, we tell you before you pay, and you can cancel.']),
   ('Orders', ['Sending a WhatsApp message is a request to buy. The order is confirmed when we have checked the stock and received your payment.', 'If something is out of stock, we tell you. If you have already paid for it, we refund the full amount.']),
   ('Photos', ['The backgrounds in our photos, and the models, are created with AI. The colours and designs are matched to the real products.']),
+  ('Product details and colours', [LOOK, LABEL]),
   ('Warranty', ['Where a product has a warranty, it is written on its page. Keep your bill to use it.']),
   ('Delivery and returns', ['See <a href="/delivery-and-payment/">Delivery and payment</a> and <a href="/returns/">Returns and exchanges</a>.']),
   ('Law', ['Indian law applies to these terms. Nothing here takes away the rights you have as a consumer.'])]),
